@@ -1,0 +1,158 @@
+/* ---------- Theme variables & global overrides ---------- */
+:root {
+  --leaves: url("/static/assets/images/leaves.jpg");
+  --dark-1: #0a0f2c;   /* deep blue */
+  --dark-2: #113333;   /* dark teal */
+  --accent: #6cf0a9;   /* mint green */
+  --gradient-bg: linear-gradient(145deg, var(--dark-1), var(--dark-2));
+}
+
+/* Page background with leaves + overlay */
+body {
+  background-image: var(--leaves);
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(10,15,44,.78), rgba(17,51,51,.88));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Navbar / Footer (gradient) */
+.navbar.navbar-default {
+  background: var(--gradient-bg) !important;
+  border-color: transparent;
+  box-shadow: 0 6px 30px rgba(0,0,0,.25);
+}
+.navbar-default .navbar-brand,
+.navbar-default .navbar-nav>li>a {
+  color: #e6f5e9 !important;
+}
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-nav>li>a:hover {
+  color: var(--accent) !important;
+  text-decoration: none;
+}
+.footer-container {
+  background: var(--gradient-bg);
+  color: #e6f5e9;
+}
+.footer-container a { color: var(--accent); }
+
+/* ---------- Frosted cards & blur glow ---------- */
+.card-frosted {
+  position: relative;
+  border-radius: 16px;
+  padding: 24px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  color: #eaf6ee;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* helps equal-height cards */
+}
+.card-frosted.has-blur::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  background-image: var(--leaves);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) saturate(120%) brightness(.85);
+  opacity: .7;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* ---------- Upload UI ---------- */
+.uploader {
+  border: 2px dashed rgba(108,240,169,.45);
+  border-radius: 14px;
+  padding: 28px;
+  background: rgba(255,255,255,0.04);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  text-align: center;
+  cursor: pointer;
+}
+.uploader.dragover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 36px rgba(108,240,169,.2);
+  background: rgba(255,255,255,0.06);
+}
+.uploader input[type=file]{ display: none; }
+
+.preview { display: none; margin-top: 18px; }
+.preview img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+/* ---------- Buttons ---------- */
+.btn.btn-primary {
+  color: #07151a;
+  background: #8ef1b2;
+  border-color: #8ef1b2;
+}
+.btn.btn-primary:hover {
+  background: #a6f5c2;
+  border-color: #a6f5c2;
+}
+.btn.btn-default {
+  color: #e6f5e9;
+  border-color: #e6f5e9;
+}
+
+/* ---------- Spinner ---------- */
+.spinner{
+  display: none; margin-left: 8px; width: 18px; height: 18px;
+  border: 2px solid rgba(0,0,0,.15); border-top-color: #07151a;
+  border-radius: 50%; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Text / Hero helpers ---------- */
+.section-head {
+  color: #e8ffe9; margin-top: 0;
+  text-shadow: 0 6px 24px rgba(0,0,0,.45);
+}
+.white-text-container, .white-text-container p { color: #eaf6ee; }
+.hero-full-container {
+  background-image: var(--leaves) !important;
+  background-position: center !important;
+}
+
+/* ---------- Result page specifics ---------- */
+.result-image {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  background: #0a0f2c;
+}
+.badge-pill {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  font-weight: 700; background: rgba(108,240,169,.18); color: #dff4e3;
+  border: 1px solid rgba(108,240,169,.45);
+}
+hr { border-color: rgba(255,255,255,.15); }
+
+/* ---------- Fix slight misalignment (equal height) ---------- */
+.row.equal {
+  display: flex;
+  flex-wrap: wrap;
+}
+.row.equal > [class*="col-"] {
+  display: flex;
+}
+.row.equal > [class*="col-"] > .card-frosted {
+  width: 100%;
+}

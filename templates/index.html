@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plant Disease Classifier</title>
+
+  <link href="/static/main.550dcf66.css" rel="stylesheet" />
+  <link href="/static/custom.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1f3b2f 0, #0c1510 50%, #050807 100%);
+      color: #eaf6ee;
+    }
+
+    /* NAVBAR */
+    .navbar.navbar-default {
+      padding-top: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(3, 12, 8, 0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      font-size: 40px;
+      letter-spacing: 0.04em;
+      color: #eaf6ee !important;
+    }
+
+    .navbar-nav > li > a {
+      color: #eaf6ee !important;
+    }
+
+    .navbar-nav > li > a:hover {
+      color: #caffce !important;
+    }
+
+    /* HERO */
+    .hero-full-container {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .hero-full-container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.9)
+      );
+    }
+
+    .hero-full-container .container,
+    .hero-full-container .row,
+    .hero-full-container .col-xs-12 {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-full-container h1 {
+      margin-bottom: 10px;
+    }
+
+    .hero-full-container .lead {
+      margin-bottom: 20px;
+      color: #dff4e3;
+    }
+
+    #getStartedBtn.btn-lg {
+      border-radius: 999px;
+      padding: 10px 26px;
+    }
+
+    /* SECTION LAYOUT */
+    .section-container {
+      padding: 40px 0 60px;
+    }
+
+    .row.equal {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .row.equal > [class*="col-"] {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .card-frosted {
+      flex: 1;
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(16px);
+      background: rgba(12, 25, 18, 0.85);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-frosted:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      border-color: rgba(172, 255, 191, 0.35);
+    }
+
+    .text-muted {
+      color: #cfe7d4 !important;
+    }
+
+    /* UPLOADER */
+    .uploader {
+      display: block;
+      border: 2px dashed rgba(207, 231, 212, 0.7);
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(10, 20, 15, 0.8);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .uploader:hover {
+      border-color: rgba(202, 255, 206, 0.95);
+      background: rgba(18, 35, 25, 0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .uploader.dragover {
+      border-style: solid;
+      border-color: #39b46a;
+      background: rgba(20, 45, 30, 0.98);
+      box-shadow: 0 12px 32px rgba(57, 180, 106, 0.55);
+    }
+
+    .uploader i {
+      color: #caffce;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* PREVIEW */
+    .preview {
+      display: none;
+      margin-top: 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #020604;
+      max-height: 320px;
+    }
+
+    .preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    /* SUBMIT BUTTON + SPINNER */
+    #submitBtn.btn-primary {
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 15px;
+      border-width: 1px;
+      background-color: #39b46a;
+      border-color: #2d8f54;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    #submitBtn.btn-primary:hover:not(:disabled) {
+      background-color: #33a15f;
+      border-color: #297b4a;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(57, 180, 106, 0.45);
+    }
+
+    #submitBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .spinner {
+      display: none;
+      margin-left: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 999px;
+      width: 14px;
+      height: 14px;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* FOOTER */
+    .footer-container {
+      padding: 24px 0 18px;
+      background: rgba(2, 10, 7, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-container small {
+      color: #cfe7d4;
+    }
+
+    /* MOBILE */
+    @media (max-width: 767px) {
+      .section-container {
+        padding-top: 28px;
+      }
+
+      .card-frosted {
+        padding: 18px;
+      }
+
+      .hero-full-container {
+        min-height: 50vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav class="navbar navbar-default active">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed"
+                data-toggle="collapse" data-target="#navbar-collapse">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="/">PlantAI</a>
+      </div>
+      <div class="collapse navbar-collapse" id="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="/">Home</a></li>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">About</a></li> <!-- no button / border now -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO (initially visible) -->
+<div id="heroSection" class="hero-full-container background-image-container white-text-container">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 text-center">
+        <h1>Plant Disease Classifier</h1>
+        <p class="lead">Upload a leaf photo to get an instant diagnosis.</p>
+        <button id="getStartedBtn" class="btn btn-default btn-lg">Get Started</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD SECTION (initially hidden; shown after Get Started) -->
+<div id="uploadSection" class="section-container" style="display:none;">
+  <div class="container">
+    <div class="row equal section-container-spacer">
+      <div class="col-xs-12 col-md-7">
+        <div class="card-frosted has-blur">
+          <h2 class="h3" style="margin-top:0;">Upload an Image</h2>
+          <p class="text-muted">JPG, PNG, WEBP up to 10MB.</p>
+
+          <form id="predictForm" action="/predict" method="post" enctype="multipart/form-data">
+            <div id="dropArea" class="uploader">
+              <div>
+                <i class="fa fa-cloud-upload fa-2x" aria-hidden="true"></i>
+                <h3 class="h4" style="margin-top:10px;color:#e8ffe9">Drag &amp; drop your image here</h3>
+                <p class="text-muted">or click to browse</p>
+              </div>
+            </div>
+
+            <input id="fileInput" type="file" name="file" accept="image/*" required />
+
+            <div class="preview" id="preview">
+              <img id="previewImg" src="#" alt="Preview">
+            </div>
+
+            <div class="text-right" style="margin-top:18px">
+              <button id="submitBtn" type="submit" class="btn btn-primary btn-lg" disabled>
+                Predict
+                <span class="spinner" id="spinner"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-5">
+        <div class="card-frosted has-blur">
+          <h3 class="h4" style="margin-top:0;">Tips for Better Results</h3>
+          <ul style="color:#dff4e3">
+            <li>Use a clear, well-lit photo of a single leaf.</li>
+            <li>Fill the frame; avoid busy backgrounds.</li>
+            <li>Keep the leaf flat and in focus.</li>
+            <li>Upload one image at a time.</li>
+          </ul>
+          <hr>
+          <p class="text-muted">
+            By uploading, you agree that the image may be processed to generate predictions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-container white-text-container">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 text-center">
+        <h3>PlantAI</h3>
+        <p><small>Built with love for leaves 🌿</small></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/main.0cf8b554.js"></script>
+<script>
+  (function() {
+    // Hero -> Upload toggle
+    var hero = document.getElementById('heroSection');
+    var uploadSection = document.getElementById('uploadSection');
+    var getStartedBtn = document.getElementById('getStartedBtn');
+
+    getStartedBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      hero.style.display = 'none';
+      uploadSection.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Upload logic
+    var dropArea = document.getElementById('dropArea');
+    var fileInput = document.getElementById('fileInput');
+    var previewImg = document.getElementById('previewImg');
+    var preview = document.getElementById('preview');
+    var submitBtn = document.getElementById('submitBtn');
+    var spinner = document.getElementById('spinner');
+    var form = document.getElementById('predictForm');
+
+    function activate() { dropArea.classList.add('dragover'); }
+    function deactivate() { dropArea.classList.remove('dragover'); }
+
+    ['dragenter', 'dragover'].forEach(function(eName) {
+      dropArea.addEventListener(eName, function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        activate();
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(function(eName) {
+      dropArea.addEventListener(eName, function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        deactivate();
+      });
+    });
+
+    dropArea.addEventListener('drop', function(ev) {
+      if (ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+        fileInput.files = ev.dataTransfer.files; // single selection
+        handleFile(ev.dataTransfer.files[0]);
+      }
+    });
+
+    // Only this click opens file picker (no label double-trigger now)
+    dropArea.addEventListener('click', function() {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function() {
+      if (fileInput.files[0]) {
+        handleFile(fileInput.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      if (!file || !file.type.match(/^image\//)) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        previewImg.src = e.target.result;
+        preview.style.display = 'block';
+        submitBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    form.addEventListener('submit', function() {
+      submitBtn.disabled = true;
+      spinner.style.display = 'inline-block';
+    });
+  })();
+</script>
+</body>
+</html>
